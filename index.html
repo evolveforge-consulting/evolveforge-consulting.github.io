@@ -577,7 +577,7 @@ img{max-width:100%}
           <li><span class="tick" aria-hidden="true">✓</span><span><b>Direct to the principals</b> — your enquiry reaches the consultants who would deliver the work, not an account team.</span></li>
           <li><span class="tick" aria-hidden="true">✓</span><span><b>Fixed-scope proposal</b> — deliverables, timeline and price in writing before work starts.</span></li>
         </ul>
-        <p style="margin-top:24px;color:var(--muted);font-size:.94rem">Prefer email? Enquiries go to <a href="mailto:prateekgoel06081991@gmail.com">prateekgoel06081991@gmail.com</a>.</p>
+        <p style="margin-top:24px;color:var(--muted);font-size:.94rem">Email is our only contact channel: <a href="mailto:prateekgoel06081991@gmail.com">prateekgoel06081991@gmail.com</a>.</p>
       </div>
 
       <div>
@@ -636,7 +636,7 @@ img{max-width:100%}
           </fieldset>
 
           <fieldset>
-            <legend>Timing, budget &amp; contact</legend>
+            <legend>Timing &amp; budget</legend>
             <div class="form-row">
               <div class="field">
                 <label for="budget">Indicative budget <span class="opt">(optional)</span></label>
@@ -661,16 +661,6 @@ img{max-width:100%}
                 </select>
               </div>
             </div>
-            <div class="field" id="f-contactMethod">
-              <label id="contactMethodLabel">Preferred contact method</label>
-              <div class="pills" role="radiogroup" aria-labelledby="contactMethodLabel">
-                <label><input type="radio" name="contactMethod" value="Email" checked> Email</label>
-                <label><input type="radio" name="contactMethod" value="Phone call"> Phone call</label>
-                <label><input type="radio" name="contactMethod" value="WhatsApp"> WhatsApp</label>
-                <label><input type="radio" name="contactMethod" value="Video call"> Video call</label>
-              </div>
-              <p class="error" id="e-contactMethod">Please add a phone / WhatsApp number above so we can reach you that way.</p>
-            </div>
           </fieldset>
 
           <button class="btn" type="submit">Send enquiry</button>
@@ -680,7 +670,7 @@ img{max-width:100%}
         <div class="thanks" id="thanks" role="status" aria-live="polite">
           <div class="big" aria-hidden="true">✓</div>
           <h3 style="font-size:1.35rem">Thank you — your enquiry is ready.</h3>
-          <p>One last step: send it using the email button below — this opens your mail app addressed to prateekgoel06081991@gmail.com with everything filled in — or copy the enquiry and paste it into any email or message. A principal will reply within one business day.</p>
+          <p>One last step: send it using the email button below — this opens your mail app addressed to prateekgoel06081991@gmail.com with everything filled in — or copy the enquiry and paste it into an email to that address. A principal will reply by email within one business day.</p>
           <div class="brief-box" id="briefBox"></div>
           <div class="actions">
             <a class="btn" id="mailtoBtn" href="#">Open email draft to ApexCore</a>
@@ -772,11 +762,8 @@ img{max-width:100%}
     var name = val("name"), email = val("email"), company = val("company"),
         phone = val("phone"), service = val("service"), stack = val("stack"),
         brief = val("brief"), budget = val("budget"), timeline = val("timeline");
-    var methodEl = form.querySelector('input[name="contactMethod"]:checked');
-    var method = methodEl ? methodEl.value : "Email";
     var phoneDigits = phone.replace(/[^\d]/g, "");
     var phoneBad = phone !== "" && (phoneDigits.length < 7 || phoneDigits.length > 15 || !/^\+?[\d\s\-()]+$/.test(phone));
-    var needsPhone = (method === "Phone call" || method === "WhatsApp") && phone === "";
 
     var ok = true;
     ok = setInvalid("f-name", !name, "name") && ok;
@@ -784,8 +771,6 @@ img{max-width:100%}
     ok = setInvalid("f-phone", phoneBad, "phone") && ok;
     ok = setInvalid("f-service", !service, "service") && ok;
     ok = setInvalid("f-brief", brief.length < 10, "brief") && ok;
-    ok = setInvalid("f-contactMethod", needsPhone) && ok;
-    if(needsPhone) setInvalid("f-phone", true, "phone");
     if(!ok){
       var firstBad = form.querySelector(".field.invalid input, .field.invalid select, .field.invalid textarea");
       if(firstBad){ firstBad.scrollIntoView({behavior:"smooth", block:"center"}); firstBad.focus({preventScroll:true}); }
@@ -809,7 +794,7 @@ img{max-width:100%}
     if(stack) lines.push("SAP module / tech stack: " + stack);
     if(budget) lines.push("Indicative budget: " + budget);
     if(timeline) lines.push("Desired start: " + timeline);
-    lines.push("Preferred contact method: " + method);
+    lines.push("Preferred contact method: Email");
     lines.push("", "Project brief:", brief);
     lastEnquiry = lines.join("\n");
     briefBox.textContent = lastEnquiry;
@@ -828,14 +813,8 @@ img{max-width:100%}
       this.removeAttribute("aria-invalid");
     });
   });
-  form.querySelectorAll('input[name="contactMethod"]').forEach(function(r){
-    r.addEventListener("change", function(){
-      document.getElementById("f-contactMethod").classList.remove("invalid");
-    });
-  });
-
   copyBtn.addEventListener("click", function(){
-    function done(){ copyNote.textContent = "Enquiry copied — paste it into any email or message to the principals."; }
+    function done(){ copyNote.textContent = "Enquiry copied — paste it into an email to prateekgoel06081991@gmail.com."; }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(lastEnquiry).then(done, function(){ copyNote.textContent = "Copy didn't work here — select the enquiry text above and copy it manually."; });
     } else {
