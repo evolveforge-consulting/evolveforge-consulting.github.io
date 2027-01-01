@@ -373,6 +373,19 @@ form .btn{width:100%;padding:15px 22px;font-size:1rem}
 .case-stats .stat span{color:var(--muted);font-size:.88rem}
 .case-card .enquire-link{margin-top:auto}
 @media(max-width:920px){.case-grid{grid-template-columns:1fr}}
+/* Industries, modules & guides */
+.explore{background:var(--surface);border-block:1px solid var(--line)}
+.explore-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+.explore-group{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--bg);scroll-margin-top:84px}
+.explore-group .tag{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:500}
+.explore-group h3{font-family:"IBM Plex Serif",Georgia,serif;font-size:1.35rem;font-weight:600;margin:10px 0 8px}
+.explore-group>p{color:var(--muted);font-size:.95rem}
+.explore-group ul{list-style:none;margin:14px 0 0;padding:0}
+.explore-group li{border-top:1px solid var(--line)}
+.explore-group li a{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 2px;font-weight:600;text-decoration:none;color:var(--ink)}
+.explore-group li a:hover{color:var(--accent-ink)}
+.explore-group li a span{color:var(--accent-ink);flex:none}
+@media(max-width:920px){.explore-grid{grid-template-columns:1fr}}
 .foot-services{margin-top:26px}
 .foot-services p{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-muted);margin-bottom:10px}
 .enquire-link{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-weight:600;text-decoration:none;padding:8px 0}
@@ -690,6 +703,47 @@ img{max-width:100%}
             <div class="stat"><b>~400 hours</b><span>saved</span></div>
           </div>
           <a class="enquire-link" href="case-study-dotnet-ai-rebuild-unit-tests.html">Read the .NET case study <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES, SAP MODULES & GUIDES -->
+  <section class="explore" id="industries">
+    <div class="wrap">
+      <p class="eyebrow">Industries · SAP modules · Guides</p>
+      <h2>Explore by industry, SAP module, or guide.</h2>
+      <p class="lede">Industry pages are based on the real, anonymised case work above — no invented clients. SAP module pages cover the Finance, master data and S/4HANA migration work behind them, and our guides share the checklists we work to.</p>
+      <div class="explore-grid">
+        <article class="explore-group">
+          <p class="tag">Industries</p>
+          <h3>Industries we have delivered in</h3>
+          <p>Telecommunications workflows and forms, finance migration scripts and templates, and a .NET rebuild for a database company.</p>
+          <ul>
+            <li><a href="telecommunications-sap-automation.html">Telecommunications SAP automation <span aria-hidden="true">→</span></a></li>
+            <li><a href="finance-sap-automation.html">Finance SAP automation <span aria-hidden="true">→</span></a></li>
+            <li><a href="software-database-dotnet.html">Software &amp; database .NET <span aria-hidden="true">→</span></a></li>
+          </ul>
+        </article>
+        <article class="explore-group" id="sap-modules">
+          <p class="tag">SAP modules</p>
+          <h3>SAP Finance, master data &amp; S/4HANA</h3>
+          <p>Module-level automation and data services for SAP ECC and S/4HANA, with governance and reconciliation built in.</p>
+          <ul>
+            <li><a href="sap-finance-automation.html">SAP Finance automation <span aria-hidden="true">→</span></a></li>
+            <li><a href="sap-master-data.html">SAP master data <span aria-hidden="true">→</span></a></li>
+            <li><a href="sap-s4hana-migration.html">SAP S/4HANA migration <span aria-hidden="true">→</span></a></li>
+          </ul>
+        </article>
+        <article class="explore-group" id="guides">
+          <p class="tag">Guides</p>
+          <h3>Practical checklists &amp; guides</h3>
+          <p>Original, practical guidance on Evolve migration, S/4HANA data migration scripts, and AI-assisted .NET rebuilds.</p>
+          <ul>
+            <li><a href="blog-winshuttle-to-precisely-evolve-migration-checklist.html">Winshuttle to Precisely Evolve migration checklist <span aria-hidden="true">→</span></a></li>
+            <li><a href="blog-sap-ecc-to-s4hana-data-migration-scripts.html">ECC to S/4HANA data migration scripts guide <span aria-hidden="true">→</span></a></li>
+            <li><a href="blog-ai-tools-dotnet-rebuild-unit-tests.html">AI tools for .NET rebuilds &amp; unit tests <span aria-hidden="true">→</span></a></li>
+          </ul>
         </article>
       </div>
     </div>
@@ -1024,6 +1078,30 @@ img{max-width:100%}
         <a href="case-study-telecom-evolve-workflows.html">Telecom Evolve workflows &amp; forms</a>
         <a href="case-study-sap-ecc-to-s4hana-data-migration.html">ECC to S/4HANA financial data migration</a>
         <a href="case-study-dotnet-ai-rebuild-unit-tests.html">.NET AI rebuild &amp; unit tests</a>
+      </nav>
+    </div>
+    <div class="foot-services">
+      <p>Industries</p>
+      <nav class="foot-links" aria-label="Industries">
+        <a href="telecommunications-sap-automation.html">Telecommunications SAP automation</a>
+        <a href="finance-sap-automation.html">Finance SAP automation</a>
+        <a href="software-database-dotnet.html">Software &amp; database .NET</a>
+      </nav>
+    </div>
+    <div class="foot-services">
+      <p>SAP modules</p>
+      <nav class="foot-links" aria-label="SAP modules">
+        <a href="sap-finance-automation.html">SAP Finance automation</a>
+        <a href="sap-master-data.html">SAP master data</a>
+        <a href="sap-s4hana-migration.html">SAP S/4HANA migration</a>
+      </nav>
+    </div>
+    <div class="foot-services">
+      <p>Guides</p>
+      <nav class="foot-links" aria-label="Guides">
+        <a href="blog-winshuttle-to-precisely-evolve-migration-checklist.html">Winshuttle to Precisely Evolve checklist</a>
+        <a href="blog-sap-ecc-to-s4hana-data-migration-scripts.html">ECC to S/4HANA migration scripts guide</a>
+        <a href="blog-ai-tools-dotnet-rebuild-unit-tests.html">AI tools for .NET rebuilds &amp; unit tests</a>
       </nav>
     </div>
     <p class="legal">
