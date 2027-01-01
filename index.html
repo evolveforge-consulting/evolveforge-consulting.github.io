@@ -363,7 +363,7 @@ form .btn{width:100%;padding:15px 22px;font-size:1rem}
 .service-links a{font-weight:600;text-decoration:none;padding:4px 0}
 .service-links a:hover{text-decoration:underline}
 /* Case studies */
-.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
 .case-card{border:1px solid var(--line);border-radius:18px;padding:32px;background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column}
 .case-card .tag{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:500}
 .case-card h3{font-family:"IBM Plex Serif",Georgia,serif;font-size:1.45rem;font-weight:600;margin:12px 0 10px;line-height:1.25}
@@ -657,8 +657,8 @@ img{max-width:100%}
   <section id="case-studies">
     <div class="wrap">
       <p class="eyebrow">Case studies</p>
-      <h2>Real SAP automation work, anonymised.</h2>
-      <p class="lede">Client names are withheld; the work and the results are real. Across these engagements: almost 500 hours saved and more than 20 lakh (2 million+) records processed.</p>
+      <h2>Real SAP automation and .NET work, anonymised.</h2>
+      <p class="lede">Client names are withheld; the work and the results are real. Across the SAP engagements: almost 500 hours saved and more than 20 lakh (2 million+) records processed. In .NET: 40,000 lines of code rebuilt from scratch with AI tools, 3,000 unit test cases built, and almost 400 hours saved.</p>
       <div class="case-grid">
         <article class="case-card">
           <p class="tag">Telecommunications · Precisely Evolve</p>
@@ -679,6 +679,17 @@ img{max-width:100%}
             <div class="stat"><b>~500 hours</b><span>saved across this work</span></div>
           </div>
           <a class="enquire-link" href="case-study-sap-ecc-to-s4hana-data-migration.html">Read the migration case study <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="case-card">
+          <p class="tag">Database company · .NET</p>
+          <h3>.NET code rebuilt from scratch with AI tools, with full unit tests</h3>
+          <p>AI tools such as Codex added to the engineering workflow to rebuild all the code from scratch and build the full unit test (UT) suite for one of the largest database companies.</p>
+          <div class="case-stats">
+            <div class="stat"><b>40,000</b><span>lines of code rebuilt</span></div>
+            <div class="stat"><b>3,000</b><span>unit test cases</span></div>
+            <div class="stat"><b>~400 hours</b><span>saved</span></div>
+          </div>
+          <a class="enquire-link" href="case-study-dotnet-ai-rebuild-unit-tests.html">Read the .NET case study <span aria-hidden="true">→</span></a>
         </article>
       </div>
     </div>
@@ -1012,6 +1023,7 @@ img{max-width:100%}
       <nav class="foot-links" aria-label="Case studies">
         <a href="case-study-telecom-evolve-workflows.html">Telecom Evolve workflows &amp; forms</a>
         <a href="case-study-sap-ecc-to-s4hana-data-migration.html">ECC to S/4HANA financial data migration</a>
+        <a href="case-study-dotnet-ai-rebuild-unit-tests.html">.NET AI rebuild &amp; unit tests</a>
       </nav>
     </div>
     <p class="legal">
